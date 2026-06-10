@@ -480,7 +480,7 @@ function ExCard({ ex, idx, done, onToggle, onTimer, accent }) {
 ───────────────────────────────────────────── */
 function WorkoutPage({ id, onBack }) {
   const wk = PROGRAM[id];
-  
+  const today = new Date().toDateString();
   const sk = `wk_${id}_${today}`;
   const [done, setDone] = useState(() => getLS(sk, []));
   const [timer, setTimer] = useState(null);
@@ -654,7 +654,7 @@ export default function App() {
   const [wkId, setWkId] = useState(null);
   const [timerSecs, setTimerSecs] = useState(null);
 
-  
+  const today = new Date().toDateString();
   const weekKey = `week_${new Date().toISOString().slice(0, 7)}`;
   const [weekDone, setWeekDone] = useState(() => getLS(weekKey, {}));
   const [streak, setStreak] = useState(() => getLS("streak_v2", 0));
